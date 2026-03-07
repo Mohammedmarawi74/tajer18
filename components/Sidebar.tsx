@@ -8,7 +8,9 @@ import {
   Upload, 
   Image as ImageIcon,
   BarChart3,
-  Check
+  Check,
+  XCircle,
+  Hash
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -77,6 +79,13 @@ const THEMES = [
       textColor: '#fffbeb',
     }
   }
+];
+
+const PRESET_LOGOS = [
+  { id: 'logo-1', url: '/logooo/logo-1.png' },
+  { id: 'logo-2', url: '/logooo/logo-2.png' },
+  { id: 'logo-3', url: '/logooo/logo-3.png' },
+  { id: 'logo-4', url: '/logooo/logo-4.png' },
 ];
 
 const Sidebar: React.FC<SidebarProps> = ({
@@ -334,13 +343,40 @@ const Sidebar: React.FC<SidebarProps> = ({
             </div>
 
             <div className="section-container">
-                <label className="section-title">الشعار (Logo)</label>
+                <label className="section-title">اختيار الشعار (Logo)</label>
+                <div className="logo-selector-grid mb-3">
+                    {PRESET_LOGOS.map((logo) => (
+                        <button
+                            key={logo.id}
+                            onClick={() => updateDesign({ logoUrl: logo.url })}
+                            className={`logo-option-btn ${design.logoUrl === logo.url ? 'active' : ''}`}
+                        >
+                            <img src={logo.url} alt={logo.id} className="w-full h-full object-contain p-1" />
+                            {design.logoUrl === logo.url && (
+                                <div className="absolute top-1 right-1 text-brand-accent bg-black/40 rounded-full">
+                                    <Check size={10} />
+                                </div>
+                            )}
+                        </button>
+                    ))}
+                    <button
+                        onClick={() => updateDesign({ logoUrl: undefined })}
+                        className={`logo-option-btn logo-remove-btn ${!design.logoUrl ? 'active' : ''}`}
+                        title="إزالة الشعار"
+                    >
+                        <XCircle className="logo-remove-icon" />
+                        <span className="text-[8px] opacity-50">بدون</span>
+                    </button>
+                </div>
+                
+                <div className="w-full h-px bg-white/5 mb-3" />
+                
                 <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden">
+                    <div className="logo-selected-preview">
                         {design.logoUrl ? (
-                            <img src={design.logoUrl} alt="Logo" className="w-full h-full object-contain" />
+                            <img src={design.logoUrl} alt="Selected Logo" className="w-full h-full object-contain" />
                         ) : (
-                            <span className="text-xs text-gray-600">Logo</span>
+                            <Hash size={16} className="text-gray-700" />
                         )}
                     </div>
                     <label className="flex-1 cursor-pointer">
@@ -350,8 +386,8 @@ const Sidebar: React.FC<SidebarProps> = ({
                             onChange={(e) => handleImageUpload(e, (url) => updateDesign({ logoUrl: url }))}
                             className="hidden" 
                         />
-                        <div className="bg-white/5 hover:bg-white/10 text-center py-2 rounded-lg border border-white/10 text-xs text-white transition-colors">
-                            رفع شعار جديد
+                        <div className="custom-logo-upload-btn">
+                            أو رفع شعار مخصص
                         </div>
                     </label>
                 </div>
