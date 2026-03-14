@@ -6,10 +6,11 @@ import CarouselBar from "./components/CarouselBar";
 import { SlideData, DesignSettings, Tab, INITIAL_CHART_DATA } from "./types";
 import { exportSlideAsPng } from "./utils";
 
+// Modern Default Slide - Al-Tajer Digital Branding
 const DEFAULT_SLIDE: SlideData = {
   id: "1",
   title: "الركائز الاستراتيجية للتحول الرقمي",
-  subtitle: "تحليل البيانات والنمو الاقتصادي",
+  subtitle: "منصة التاجر الرقمي",
   content:
     "لقد ساهم التحول الرقمي في زيادة كفاءة العمليات بنسبة 40% من خلال أتمتة الإجراءات واستخدام الذكاء الاصطناعي في تحليل البيانات الضخمة.",
   metricLabel: "نمو العائدات",
@@ -18,12 +19,13 @@ const DEFAULT_SLIDE: SlideData = {
   imageUrl: "https://picsum.photos/400/300?grayscale",
 };
 
+// Modern Default Design - Al-Tajer Digital Light Theme
 const DEFAULT_DESIGN: DesignSettings = {
-  themeColor: "#6366f1", // Indigo 500 (Primary)
-  secondaryColor: "#4338ca", // Indigo 700 (Secondary)
-  accentColor: "#facc15", // Yellow 400 (Star/Accent)
-  backgroundColor: "#1e293b", // Slate 800 (Background)
-  textColor: "#f8fafc", // Slate 50 (Text)
+  themeColor: "#2563EB",      // Electric Blue (Primary)
+  secondaryColor: "#1D4ED8",  // Electric Blue Dark (Secondary)
+  accentColor: "#10B981",     // Mint Green (Highlights)
+  backgroundColor: "#FFFFFF", // White Background
+  textColor: "#0F172A",       // Charcoal Black (Text)
   logoUrl: null,
   customCss: "",
   showChart: true,
@@ -56,7 +58,7 @@ const App: React.FC = () => {
     const newSlide: SlideData = {
       ...DEFAULT_SLIDE,
       id: newId,
-      title: "قصة نجاح جديدة",
+      title: "شريحة جديدة",
       subtitle: "عنوان فرعي",
     };
     setSlides([...slides, newSlide]);
@@ -89,7 +91,7 @@ const App: React.FC = () => {
     setIsExporting(true);
     // Slight delay to ensure React has rendered any pending updates
     setTimeout(async () => {
-      await exportSlideAsPng("preview-canvas", `radar-slide-${activeSlideId}`);
+      await exportSlideAsPng("preview-canvas", `al-tajer-slide-${activeSlideId}`);
       setIsExporting(false);
     }, 100);
   };
